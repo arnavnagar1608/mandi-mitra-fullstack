@@ -87,25 +87,25 @@ export function CitizenServices() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
         {services.map((item, idx) => {
           const Icon = item.icon;
           return (
             <Link
               key={idx}
               href={item.href}
-              className={`bg-white gov-border p-4 flex flex-col items-center text-center group border-t-4 border-t-transparent ${item.border} hover:shadow-md transition-all rounded-xs`}
+              className={`touch-target bg-white gov-border p-3 sm:p-4 flex flex-col items-center text-center group border-t-4 border-t-transparent ${item.border} hover:shadow-md transition-all rounded-xs`}
             >
-              <div className={`w-12 h-12 rounded-full ${item.bg} ${item.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
-                <Icon className="w-6 h-6" />
+              <div className={`w-12 h-12 rounded-full ${item.bg} ${item.color} flex items-center justify-center mb-2 sm:mb-3 group-hover:scale-110 transition-transform`}>
+                <Icon className="w-5 sm:w-6 h-5 sm:h-6" />
               </div>
-              <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#14532d] transition-colors leading-snug mb-1">
+              <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#14532d] transition-colors leading-tight mb-1">
                 {item.title}
               </h3>
-              <p className="text-[11px] text-gray-500 line-clamp-2 hidden sm:block">
+              <p className="text-[10px] sm:text-xs text-gray-500 line-clamp-2 hidden sm:block">
                 {item.subtitle}
               </p>
-              <span className="mt-2 text-[10px] font-bold text-[#f97316] inline-flex items-center gap-0.5 group-hover:underline sm:hidden">
+              <span className="mt-1.5 text-[10px] font-bold text-[#f97316] inline-flex items-center gap-0.5 group-hover:underline sm:hidden">
                 <span>{language === 'hi' ? 'खोलें' : 'Open'}</span>
                 <ChevronRight className="w-3 h-3" />
               </span>

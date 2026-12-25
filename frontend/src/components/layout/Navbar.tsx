@@ -39,38 +39,38 @@ export function Navbar() {
     <header className="w-full">
       
       {/* 1. TOP BAR */}
-      <div className="bg-[#0f4a2b] text-white text-[11px] sm:text-xs py-1 px-4 sm:px-6 lg:px-8 border-b border-[#0a351f] flex flex-wrap justify-between items-center h-auto sm:h-8">
-        <div className="flex items-center space-x-2 sm:space-x-4">
-          <span className="font-medium">
+      <div className="bg-[#0f4a2b] text-white text-[11px] sm:text-xs py-1 px-4 sm:px-6 lg:px-8 border-b border-[#0a351f] flex flex-wrap justify-between items-center h-auto sm:h-8 gap-2">
+        <div className="flex items-center space-x-2 sm:space-x-4 flex-wrap gap-1">
+          <span className="font-medium hidden sm:inline">
             {language === 'hi' ? 'भारत सरकार' : 'Government of India'}
           </span>
-          <span className="text-white/40">|</span>
-          <span className="font-medium">
+          <span className="text-white/40 hidden sm:inline">|</span>
+          <span className="font-medium hidden sm:inline">
             {language === 'hi' ? 'कृषि एवं किसान कल्याण विभाग' : 'Department of Agriculture & Farmers Welfare'}
           </span>
         </div>
 
-        <div className="flex items-center space-x-3 sm:space-x-4 mt-1 sm:mt-0">
-          <a href="#main-content" className="hover:underline">
+        <div className="flex items-center space-x-2 sm:space-x-4 mt-1 sm:mt-0 flex-wrap gap-2">
+          <a href="#main-content" className="hover:underline touch-target px-2 py-1">
             {language === 'hi' ? 'मुख्य सामग्री' : 'Skip to Main Content'}
           </a>
-          <span className="text-white/40">|</span>
+          <span className="text-white/40 hidden sm:inline">|</span>
           
-          <div className="flex items-center space-x-2 font-medium">
-            <button type="button" onClick={() => setFontSizeClass('small')} className="hover:text-gray-200">A-</button>
-            <button type="button" onClick={() => setFontSizeClass('normal')} className="hover:text-gray-200">A</button>
-            <button type="button" onClick={() => setFontSizeClass('large')} className="hover:text-gray-200">A+</button>
+          <div className="flex items-center space-x-1 sm:space-x-2 font-medium">
+            <button type="button" onClick={() => setFontSizeClass('small')} className="touch-target hover:text-gray-200 px-1.5 py-0.5">A-</button>
+            <button type="button" onClick={() => setFontSizeClass('normal')} className="touch-target hover:text-gray-200 px-1 py-0.5">A</button>
+            <button type="button" onClick={() => setFontSizeClass('large')} className="touch-target hover:text-gray-200 px-1.5 py-0.5">A+</button>
           </div>
 
-          <span className="text-white/40">|</span>
+          <span className="text-white/40 hidden sm:inline">|</span>
 
           <button
             onClick={toggleLanguage}
             type="button"
-            className="flex items-center gap-1 hover:text-gray-200"
+            className="touch-target flex items-center gap-1 hover:text-gray-200 px-2 py-1"
           >
             <GlobeIcon />
-            <span>{language === 'en' ? 'हिन्दी' : 'English'}</span>
+            <span className="hidden sm:inline">{language === 'en' ? 'हिन्दी' : 'English'}</span>
           </button>
         </div>
       </div>
@@ -79,26 +79,26 @@ export function Navbar() {
       <div className="bg-white py-3 px-4 sm:px-6 lg:px-8 border-b border-gray-200">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
-          <Link href="/" className="flex items-center gap-3">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3">
             <Image
               src="/emblem-of-india.svg"
               alt="State Emblem of India"
-              width={40}
-              height={55}
-              className="h-10 sm:h-12 w-auto object-contain"
+              width={32}
+              height={44}
+              className="h-8 sm:h-10 w-auto object-contain"
               priority
             />
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-bold text-[#14532d] leading-tight font-sans">
-                {language === 'hi' ? 'मंडी मित्र (Mandi Mitra)' : 'Mandi Mitra'}
+              <span className="text-lg sm:text-xl font-bold text-[#14532d] leading-tight font-sans">
+                {language === 'hi' ? 'मंडी मित्र' : 'Mandi Mitra'}
               </span>
-              <span className="text-sm text-[#14532d] font-medium leading-tight">
-                {language === 'hi' ? 'किसान समृद्धि पोर्टल' : 'Kisan Samriddhi Portal'}
+              <span className="text-xs sm:text-sm text-[#14532d] font-medium leading-tight">
+                {language === 'hi' ? 'किसान पोर्टल' : 'Farmer Portal'}
               </span>
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3 sm:gap-4">
             <div className="relative">
               <input 
                 type="text" 
@@ -115,30 +115,30 @@ export function Navbar() {
 
             {isAuthenticated && user ? (
               <div className="flex items-center gap-2 ml-2">
-                <Link href="/dashboard" className="flex items-center gap-2 px-3 py-1.5 border border-[#14532d] text-[#14532d] hover:bg-gray-50 rounded-sm text-sm font-medium">
+                <Link href="/dashboard" className="touch-target flex items-center gap-2 px-3 py-1.5 border border-[#14532d] text-[#14532d] hover:bg-gray-50 rounded-sm text-sm font-medium">
                   <User className="w-4 h-4" />
-                  <span>{language === 'hi' ? 'डैशबोर्ड' : 'Dashboard'}</span>
+                  <span className="hidden sm:inline">{language === 'hi' ? 'डैशबोर्ड' : 'Dashboard'}</span>
                 </Link>
-                <button onClick={logout} className="flex items-center gap-2 px-3 py-1.5 bg-[#14532d] text-white hover:bg-[#0f3d21] rounded-sm text-sm font-medium">
+                <button onClick={logout} className="touch-target flex items-center gap-2 px-3 py-1.5 bg-[#14532d] text-white hover:bg-[#0f3d21] rounded-sm text-sm font-medium">
                   <LogOut className="w-4 h-4" />
-                  <span>{language === 'hi' ? 'लॉगआउट' : 'Logout'}</span>
+                  <span className="hidden sm:inline">{language === 'hi' ? 'लॉगआउट' : 'Logout'}</span>
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-2 ml-2">
                 <Link
                   href="/login"
-                  className="flex items-center gap-2 px-3 py-1.5 border border-[#14532d] text-[#14532d] hover:bg-gray-50 rounded-sm text-sm font-medium"
+                  className="touch-target flex items-center gap-2 px-3 py-1.5 border border-[#14532d] text-[#14532d] hover:bg-gray-50 rounded-sm text-sm font-medium"
                 >
                   <LogIn className="w-4 h-4" />
-                  <span>{language === 'hi' ? 'लॉगिन' : 'Login'}</span>
+                  <span className="hidden sm:inline">{language === 'hi' ? 'लॉगिन' : 'Login'}</span>
                 </Link>
                 <Link
                   href="/login"
-                  className="flex items-center gap-2 px-3 py-1.5 bg-[#14532d] text-white hover:bg-[#0f3d21] rounded-sm text-sm font-medium"
+                  className="touch-target flex items-center gap-2 px-3 py-1.5 bg-[#14532d] text-white hover:bg-[#0f3d21] rounded-sm text-sm font-medium"
                 >
                   <UserPlus className="w-4 h-4" />
-                  <span>{language === 'hi' ? 'पंजीकरण' : 'Register'}</span>
+                  <span className="hidden sm:inline">{language === 'hi' ? 'पंजीकरण' : 'Register'}</span>
                 </Link>
               </div>
             )}
@@ -146,16 +146,16 @@ export function Navbar() {
             {/* Quick Officer/Admin Desk Access */}
             <Link
               href="/admin"
-              className="flex items-center gap-1 px-3 py-1.5 bg-[#fff7ed] hover:bg-[#ffedd5] text-[#c2410c] border border-[#ea580c]/50 rounded-sm text-xs font-bold uppercase transition"
+              className="touch-target flex items-center gap-1 px-3 py-1.5 bg-[#fff7ed] hover:bg-[#ffedd5] text-[#c2410c] border border-[#ea580c]/50 rounded-sm text-xs font-bold uppercase transition"
               title={language === 'hi' ? 'अधिकारी लॉगिन / डैशबोर्ड' : 'Officer Login / Dashboard'}
             >
               <ShieldCheck className="w-4 h-4 text-[#ea580c]" />
-              <span>{language === 'hi' ? 'एडमिन' : 'Admin'}</span>
+              <span className="hidden sm:inline">{language === 'hi' ? 'एडमिन' : 'Admin'}</span>
             </Link>
           </div>
 
           <div className="md:hidden flex items-center">
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-600">
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="touch-target p-2 text-gray-600">
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
@@ -207,36 +207,36 @@ export function Navbar() {
 
       {/* 4. MOBILE MENU */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#115e32] text-white px-4 pt-2 pb-4 shadow-lg border-t border-[#0f4a2b]">
-           <div className="flex flex-col space-y-1">
+        <div className="md:hidden bg-[#115e32] text-white px-4 pt-3 pb-6 shadow-lg border-t border-[#0f4a2b] safe-area-bottom">
+           <div className="flex flex-col space-y-0.5">
             {navLinks.map((item) => (
               <Link
                 key={item.href + item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded text-sm font-medium hover:bg-[#0f4a2b]"
+                className="touch-target block px-4 py-3.5 text-sm font-medium border-b border-[#0f4a2b]/30 last:border-0 hover:bg-[#0f4a2b]/50 transition"
               >
                 {item.label}
               </Link>
             ))}
            </div>
            
-           <div className="mt-4 pt-4 border-t border-[#0f4a2b] flex flex-col gap-2">
+           <div className="mt-5 pt-4 border-t border-[#0f4a2b] flex flex-col gap-2">
             {isAuthenticated && user ? (
               <>
-                <Link href="/dashboard" className="px-3 py-2 bg-white text-[#115e32] rounded text-sm font-bold text-center">
+                <Link href="/dashboard" className="touch-target block px-4 py-3 bg-white text-[#115e32] rounded-lg text-sm font-bold text-center border border-[#115e32]/20">
                   {language === 'hi' ? 'डैशबोर्ड' : 'Dashboard'}
                 </Link>
-                <button onClick={logout} className="px-3 py-2 bg-red-600 text-white rounded text-sm font-bold text-center">
+                <button onClick={logout} className="touch-target block px-4 py-3 bg-red-600 text-white rounded-lg text-sm font-bold text-center">
                   {language === 'hi' ? 'लॉगआउट' : 'Logout'}
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" className="px-3 py-2 bg-white text-[#115e32] rounded text-sm font-bold text-center">
+                <Link href="/login" className="touch-target block px-4 py-3 bg-white text-[#115e32] rounded-lg text-sm font-bold text-center border border-[#115e32]/20">
                   {language === 'hi' ? 'लॉगिन' : 'Login'}
                 </Link>
-                <Link href="/login" className="px-3 py-2 bg-[#f97316] text-white rounded text-sm font-bold text-center">
+                <Link href="/login" className="touch-target block px-4 py-3 bg-[#f97316] text-white rounded-lg text-sm font-bold text-center">
                   {language === 'hi' ? 'पंजीकरण' : 'Register'}
                 </Link>
               </>
@@ -244,7 +244,7 @@ export function Navbar() {
             <Link 
               href="/admin" 
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 px-3 py-2 bg-[#ea580c] hover:bg-[#c2410c] text-white rounded text-sm font-bold text-center mt-1"
+              className="touch-target flex items-center justify-center gap-2 px-4 py-3 bg-[#ea580c] hover:bg-[#c2410c] text-white rounded-lg text-sm font-bold text-center mt-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{language === 'hi' ? 'अधिकारी / एडमिन डैशबोर्ड' : 'Admin Dashboard'}</span>

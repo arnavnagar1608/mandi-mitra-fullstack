@@ -178,7 +178,7 @@ export default function CentersPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* 1. District */}
             <div className="space-y-1">
               <label className="block text-xs font-bold text-gray-700 uppercase">
@@ -187,7 +187,7 @@ export default function CentersPage() {
               <select
                 value={selectedDistrict}
                 onChange={(e) => handleDistrictChange(e.target.value)}
-                className="w-full p-2 border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
+                className="input-mobile border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
               >
                 {REGIONS.map(r => (
                   <option key={r.id} value={r.id}>{language === 'hi' ? r.nameHi : r.name}</option>
@@ -203,7 +203,7 @@ export default function CentersPage() {
               <select
                 value={selectedTehsil}
                 onChange={(e) => setSelectedTehsil(e.target.value)}
-                className="w-full p-2 border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
+                className="input-mobile border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
               >
                 <option value="all">{language === 'hi' ? 'सभी' : 'All Tehsils'}</option>
                 {availableTehsils.map((tehsil) => (
@@ -213,7 +213,7 @@ export default function CentersPage() {
             </div>
 
             {/* 3. Text Search */}
-            <div className="space-y-1">
+            <div className="space-y-1 sm:col-span-2 lg:col-span-1">
               <label className="block text-xs font-bold text-gray-700 uppercase">
                 {language === 'hi' ? 'खोज (Search)' : 'Search keyword'}
               </label>
@@ -222,19 +222,19 @@ export default function CentersPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={language === 'hi' ? 'नाम या पता...' : 'Name or address...'}
-                className="w-full p-2 border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
+                className="input-mobile border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
               />
             </div>
 
             {/* 4. Crop Filter */}
-            <div className="space-y-1">
+            <div className="space-y-1 sm:col-span-2 lg:col-span-1">
               <label className="block text-xs font-bold text-gray-700 uppercase">
                 {language === 'hi' ? 'फसल (Crop)' : 'Crop'}
               </label>
               <select
                 value={selectedCrop}
                 onChange={(e) => setSelectedCrop(e.target.value)}
-                className="w-full p-2 border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
+                className="input-mobile border border-gray-400 bg-white text-sm text-gray-900 focus:outline-none focus:border-[#14532d] rounded-sm"
               >
                 <option value="all">{language === 'hi' ? 'सभी फसलें' : 'All Crops'}</option>
                 {crops.map((c) => (
@@ -257,7 +257,7 @@ export default function CentersPage() {
             <select
               value={crowdFilter}
               onChange={(e) => setCrowdFilter(e.target.value)}
-              className="p-1 border border-gray-400 bg-white text-gray-900 focus:outline-none rounded-sm"
+              className="input-mobile p-1 border border-gray-400 bg-white text-gray-900 focus:outline-none rounded-sm"
             >
               <option value="all">{language === 'hi' ? 'सभी' : 'ALL'}</option>
               <option value="low">{language === 'hi' ? 'कम' : 'LOW'}</option>
@@ -344,7 +344,7 @@ export default function CentersPage() {
                 <div className="px-4 pb-4">
                   <Link
                     href={`/centers/${center.id}`}
-                    className="block w-full py-2 bg-[#ea580c] hover:bg-[#c2410c] text-white text-sm font-bold uppercase text-center rounded-sm border border-[#9a3412] transition-colors"
+                    className="touch-target block w-full py-3 bg-[#ea580c] hover:bg-[#c2410c] text-white text-sm font-bold uppercase text-center rounded-sm border border-[#9a3412] transition-colors"
                   >
                     {language === 'hi' ? 'स्लॉट बुक करें' : 'Proceed to Booking'}
                   </Link>

@@ -39,32 +39,32 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-xs text-green-100/80">
               <li>
-                <Link href="/" className="hover:text-amber-300 transition">
+                <Link href="/" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.home')}
                 </Link>
               </li>
               <li>
-                <Link href="/centers" className="hover:text-amber-300 transition">
+                <Link href="/centers" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.centers')}
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-amber-300 transition">
+                <Link href="/dashboard" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.dashboard')}
                 </Link>
               </li>
               <li>
-                <Link href="/queue" className="hover:text-amber-300 transition">
+                <Link href="/queue" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.queue')}
                 </Link>
               </li>
               <li>
-                <Link href="/payments" className="hover:text-amber-300 transition">
+                <Link href="/payments" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.payments')}
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-amber-300 transition">
+                <Link href="/admin" className="touch-target block hover:text-amber-300 transition py-1">
                   {t('nav.admin')}
                 </Link>
               </li>

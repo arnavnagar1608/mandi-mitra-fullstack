@@ -137,7 +137,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => { setAuthMode('signin'); setOtpSent(false); setError(''); }}
-              className={`px-4 py-2 text-sm font-bold border-b-2 transition ${
+              className={`touch-target px-4 py-2.5 text-sm font-bold border-b-2 transition ${
                 authMode === 'signin'
                   ? 'border-[#14532d] text-[#14532d]'
                   : 'border-transparent text-gray-600 hover:text-gray-800'
@@ -148,7 +148,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => { setAuthMode('register'); setOtpSent(false); setError(''); }}
-              className={`px-4 py-2 text-sm font-bold border-b-2 transition ${
+              className={`touch-target px-4 py-2.5 text-sm font-bold border-b-2 transition ${
                 authMode === 'register'
                   ? 'border-[#14532d] text-[#14532d]'
                   : 'border-transparent text-gray-600 hover:text-gray-800'
@@ -169,7 +169,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => { setMethod('mobile'); setOtpSent(false); setError(''); }}
-              className={`flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
+              className={`touch-target flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
                 method === 'mobile'
                   ? 'bg-[#14532d] text-white border-[#14532d]'
                   : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
@@ -182,7 +182,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => { setMethod('aadhaar'); setOtpSent(false); setError(''); }}
-              className={`flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
+              className={`touch-target flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
                 method === 'aadhaar'
                   ? 'bg-[#14532d] text-white border-[#14532d]'
                   : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
@@ -195,7 +195,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => { setMethod('farmerId'); setOtpSent(false); setError(''); }}
-              className={`flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
+              className={`touch-target flex items-center gap-2 py-1.5 px-3 rounded-sm border text-xs font-bold transition ${
                 method === 'farmerId'
                   ? 'bg-[#14532d] text-white border-[#14532d]'
                   : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
@@ -227,7 +227,7 @@ export default function LoginPage() {
                       type="text"
                       value={farmerName}
                       onChange={(e) => setFarmerName(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
+                      className="w-full input-mobile border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
                       required
                     />
                   </div>
@@ -240,7 +240,7 @@ export default function LoginPage() {
                       type="text"
                       value={village}
                       onChange={(e) => setVillage(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
+                      className="w-full input-mobile border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
                     />
                   </div>
                   <div>
@@ -251,7 +251,7 @@ export default function LoginPage() {
                       type="text"
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
+                      className="w-full input-mobile border border-gray-300 bg-white text-sm focus:outline-hidden focus:border-[#14532d]"
                     />
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export default function LoginPage() {
                   maxLength={method === 'mobile' ? 10 : method === 'aadhaar' ? 12 : 20}
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 bg-white text-sm font-semibold focus:outline-hidden focus:border-[#14532d]"
+                  className="w-full input-mobile border border-gray-300 bg-white text-sm font-semibold focus:outline-hidden focus:border-[#14532d]"
                   required
                 />
               </div>
@@ -279,7 +279,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2.5 bg-[#14532d] hover:bg-[#0f3d21] text-white font-bold text-sm shadow-sm transition flex items-center gap-2 rounded-sm"
+                  className="touch-target px-6 py-3 bg-[#14532d] hover:bg-[#0f3d21] text-white font-bold text-sm shadow-sm transition flex items-center gap-2 rounded-sm"
                 >
                   <span>
                     {loading 
@@ -317,7 +317,7 @@ export default function LoginPage() {
                   maxLength={6}
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 bg-white text-center tracking-widest text-lg font-bold focus:outline-hidden focus:border-[#14532d]"
+                  className="w-full input-mobile border border-gray-300 bg-white text-center tracking-widest text-lg font-bold focus:outline-hidden focus:border-[#14532d]"
                   required
                 />
                 <span className="text-xs text-[#14532d] font-semibold flex items-center gap-1 mt-2">
@@ -330,7 +330,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2.5 bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-sm shadow-sm transition flex items-center gap-2 rounded-sm"
+                  className="touch-target px-6 py-3 bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-sm shadow-sm transition flex items-center gap-2 rounded-sm"
                 >
                   <span>
                     {loading 
@@ -358,7 +358,7 @@ export default function LoginPage() {
                     setFarmerName('Ramesh Kumar');
                     setOtpSent(false);
                   }}
-                  className="px-3 py-1.5 border border-gray-300 bg-white text-xs font-semibold text-gray-800 hover:bg-gray-100"
+                  className="touch-target px-3 py-2 border border-gray-300 bg-white text-xs font-semibold text-gray-800 hover:bg-gray-100"
                 >
                   {language === 'hi' ? 'रमेश (भोपाल)' : 'Ramesh (Bhopal)'}
                 </button>
@@ -370,7 +370,7 @@ export default function LoginPage() {
                     setFarmerName('Sunita Devi');
                     setOtpSent(false);
                   }}
-                  className="px-3 py-1.5 border border-gray-300 bg-white text-xs font-semibold text-gray-800 hover:bg-gray-100"
+                  className="touch-target px-3 py-2 border border-gray-300 bg-white text-xs font-semibold text-gray-800 hover:bg-gray-100"
                 >
                   {language === 'hi' ? 'सुनीता (रायसेन)' : 'Sunita (Raisen)'}
                 </button>

@@ -93,10 +93,10 @@ export default function HomePage() {
               {language === 'hi' ? 'फसल पंजीकरण, स्लॉट बुकिंग और आधार से जुड़े खातों में सीधे सुनिश्चित प्रत्यक्ष लाभ हस्तांतरण (डीबीटी) के लिए एक सहज डिजिटल प्लेटफॉर्म के साथ किसानों को सशक्त बनाना।' : 'Empowering farmers with a seamless digital platform for crop registration, slot booking, and assured Direct Benefit Transfers (DBT) directly into Aadhaar-linked accounts.'}
             </p>
 
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            <div className="pt-4 flex flex-wrap items-center gap-3">
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold rounded-sm transition"
+                className="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold rounded-sm transition"
               >
                 <span>{language === 'hi' ? 'खरीद के लिए पंजीकरण करें' : 'Register for Procurement'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -104,7 +104,7 @@ export default function HomePage() {
 
               <Link
                 href="/payments"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-white hover:bg-white/10 text-white font-semibold rounded-sm transition"
+                className="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 border-2 border-white hover:bg-white/10 text-white font-semibold rounded-sm transition"
               >
                 <span>{language === 'hi' ? 'भुगतान की स्थिति जांचें' : 'Track Payment Status'}</span>
               </Link>
@@ -147,8 +147,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Stepper Visualization */}
-          <div className="hidden md:flex items-start justify-between relative max-w-5xl mx-auto mb-12">
+          {/* Desktop Stepper Visualization */}
+          <div className="hidden md:flex items-start justify-between relative max-w-5xl mx-auto mb-8">
             <div className="absolute top-5 left-0 w-full h-0.5 bg-gray-200 z-0"></div>
             <div className="absolute top-5 left-0 h-0.5 bg-[#22c55e] z-0 transition-all duration-500" style={{ width: progressWidth }}></div>
             
@@ -190,16 +190,48 @@ export default function HomePage() {
             })}
           </div>
 
+          {/* Mobile Stepper - Compact horizontal scroll */}
+          <div className="md:hidden mb-8">
+            <div className="flex items-center justify-center mb-4">
+              <div className="flex flex-col items-center">
+                <h3 className="text-lg font-bold text-[#14532d]">{language === 'hi' ? 'आपका क्रम' : 'Your Progress'}</h3>
+                <p className="text-gray-500 text-xs mt-1">{language === 'hi' ? 'अभी तक पूरे हुए चरण' : 'Steps completed'}</p>
+              </div>
+            </div>
+            <div className="overflow-x-auto pb-4">
+              <div className="flex items-start gap-2 px-4 min-w-max">
+                {steps.map((step, idx) => (
+                  <div key={idx} className="flex flex-col items-center w-20 shrink-0">
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 mb-1.5 bg-white transition-colors ${
+                      step.done ? 'border-[#22c55e] text-[#22c55e]' : 
+                      step.active ? 'border-[#22c55e] text-[#22c55e] ring-2 ring-[#22c55e]/20' : 
+                      'border-gray-300 text-gray-400'
+                    }`}>
+                      {step.done ? <Check className="w-5 h-5" /> : (step.active && step.num === 4 ? <Calendar className="w-5 h-5" /> : <span className="text-xs font-medium">{step.num}</span>)}
+                    </div>
+                    <div className="text-center">
+                      <div className={`text-[9px] font-bold uppercase mb-0.5 ${step.active || step.done ? 'text-gray-500' : 'text-gray-400'}`}>{step.num}</div>
+                      <div className={`text-[10px] font-semibold leading-tight ${step.active || step.done ? 'text-gray-800' : 'text-gray-400'}`}>{step.label.length > 10 ? step.label.slice(0, 10) + '…' : step.label}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="w-full h-1 bg-gray-200 rounded-full mt-3">
+              <div className="h-full bg-[#22c55e] rounded-full transition-all duration-500" style={{ width: progressWidth }}></div>
+            </div>
+          </div>
+
           <div className="flex items-center justify-center gap-4">
             <Link
               href="/login"
-              className="px-6 py-2.5 bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm rounded-sm uppercase tracking-wide transition"
+              className="touch-target px-6 py-3 bg-[#f97316] hover:bg-[#ea580c] text-white font-bold text-sm rounded-sm uppercase tracking-wide transition"
             >
               {language === 'hi' ? 'पंजीकरण शुरू करें' : 'START REGISTRATION'}
             </Link>
             <Link
               href="/queue"
-              className="px-6 py-2.5 border-2 border-[#14532d] text-[#14532d] hover:bg-gray-50 font-bold text-sm rounded-sm uppercase tracking-wide transition"
+              className="touch-target px-6 py-3 border-2 border-[#14532d] text-[#14532d] hover:bg-gray-50 font-bold text-sm rounded-sm uppercase tracking-wide transition"
             >
               {language === 'hi' ? 'स्थिति जांचें' : 'TRACK PROCUREMENT'}
             </Link>
@@ -351,8 +383,8 @@ export default function HomePage() {
                   </td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? 'खाद्य एवं नागरिक आपूर्ति' : 'Food & Civil Supplies'}</td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? '05-सितंबर-2026' : '05-Sep-2026'}</td>
-                  <td className="px-4 py-3 text-center text-red-500 hover:text-red-700 cursor-pointer">
-                    <Download className="w-4 h-4 mx-auto" />
+                  <td className="px-4 py-3 text-center touch-target">
+                    <Download className="w-5 h-5 text-red-500 hover:text-red-700 mx-auto" />
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50 transition">
@@ -362,8 +394,8 @@ export default function HomePage() {
                   </td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? 'एनआईसी म.प्र.' : 'NIC MP'}</td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? '01-सितंबर-2026' : '01-Sep-2026'}</td>
-                  <td className="px-4 py-3 text-center text-red-500 hover:text-red-700 cursor-pointer">
-                    <Download className="w-4 h-4 mx-auto" />
+                  <td className="px-4 py-3 text-center touch-target">
+                    <Download className="w-5 h-5 text-red-500 hover:text-red-700 mx-auto" />
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50 transition">
@@ -373,8 +405,8 @@ export default function HomePage() {
                   </td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? 'वित्त विभाग' : 'Finance Dept'}</td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? '28-अगस्त-2026' : '28-Aug-2026'}</td>
-                  <td className="px-4 py-3 text-center text-red-500 hover:text-red-700 cursor-pointer">
-                    <Download className="w-4 h-4 mx-auto" />
+                  <td className="px-4 py-3 text-center touch-target">
+                    <Download className="w-5 h-5 text-red-500 hover:text-red-700 mx-auto" />
                   </td>
                 </tr>
                 <tr className="hover:bg-gray-50 transition">
@@ -384,8 +416,8 @@ export default function HomePage() {
                   </td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? 'जिला प्रशासन' : 'District Admin'}</td>
                   <td className="px-4 py-3 text-gray-600">{language === 'hi' ? '25-अगस्त-2026' : '25-Aug-2026'}</td>
-                  <td className="px-4 py-3 text-center text-red-500 hover:text-red-700 cursor-pointer">
-                    <Download className="w-4 h-4 mx-auto" />
+                  <td className="px-4 py-3 text-center touch-target">
+                    <Download className="w-5 h-5 text-red-500 hover:text-red-700 mx-auto" />
                   </td>
                 </tr>
               </tbody>

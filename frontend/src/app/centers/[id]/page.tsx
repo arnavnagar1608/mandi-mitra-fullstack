@@ -236,7 +236,7 @@ export default function CenterDetailPage({ params }: Props) {
                   1. {t('centers.selectCrop')} {language === 'hi' ? 'और विवरण' : '& Details'}
                 </div>
                 <div className="p-4 space-y-4">
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                     {center.cropsAccepted.map((cKey) => {
                       const cData = crops.find(c => c.type === cKey);
                       const isSelected = selectedCrop === cKey;
@@ -248,12 +248,12 @@ export default function CenterDetailPage({ params }: Props) {
                           type="button"
                           key={cKey}
                           onClick={() => setSelectedCrop(cKey)}
-                          className={`p-2 border text-center rounded-sm transition-colors ${
+                          className={`touch-target p-2 border text-center rounded-sm transition-colors ${
                             isSelected ? 'border-[#14532d] bg-[#14532d] text-white' : 'border-gray-400 bg-white text-gray-900 hover:bg-gray-50'
                           }`}
                         >
-                          <div className="text-sm font-bold uppercase">{cropDisplayName}</div>
-                          <div className={`text-xs mt-1 ${isSelected ? 'text-green-200' : 'text-gray-600'}`}>
+                          <div className="text-xs sm:text-sm font-bold uppercase leading-tight">{cropDisplayName}</div>
+                          <div className={`text-[10px] mt-0.5 ${isSelected ? 'text-green-200' : 'text-gray-600'}`}>
                             {language === 'hi' ? `एमएसपी (MSP): ₹${cData?.mspRate}` : `MSP: ₹${cData?.mspRate}`}
                           </div>
                         </button>
@@ -291,7 +291,7 @@ export default function CenterDetailPage({ params }: Props) {
                             setSelectedDate(dateStr);
                             setSelectedSlot(null);
                           }}
-                          className={`px-4 py-2 border rounded-sm font-bold text-sm transition-colors ${
+                          className={`touch-target px-4 py-2.5 border rounded-sm font-bold text-xs sm:text-sm transition-colors ${
                             isSelected ? 'border-[#14532d] bg-[#14532d] text-white' : 'border-gray-400 bg-white text-gray-900 hover:bg-gray-50'
                           }`}
                         >
@@ -311,7 +311,7 @@ export default function CenterDetailPage({ params }: Props) {
                 <div className="p-4 space-y-4">
                   <div>
                     <h4 className="text-xs font-bold text-gray-700 uppercase mb-2 border-b border-gray-200 pb-1">{t('centers.morning')}</h4>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                       {morningSlots.map((slot) => {
                         const isFull = slot.status === 'full';
                         const isSelected = selectedSlot?.id === slot.id;
@@ -321,7 +321,7 @@ export default function CenterDetailPage({ params }: Props) {
                             key={slot.id}
                             disabled={isFull}
                             onClick={() => setSelectedSlot(slot)}
-                            className={`p-2 border rounded-sm text-sm font-bold text-center transition-colors ${
+                            className={`touch-target p-2 border rounded-sm text-xs sm:text-sm font-bold text-center transition-colors ${
                               isFull ? 'bg-gray-200 border-gray-300 text-gray-500 cursor-not-allowed' :
                               isSelected ? 'border-[#ea580c] bg-[#ea580c] text-white' :
                               'border-gray-400 bg-white text-gray-900 hover:bg-gray-50'
@@ -338,7 +338,7 @@ export default function CenterDetailPage({ params }: Props) {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-gray-700 uppercase mb-2 border-b border-gray-200 pb-1">{t('centers.afternoon')}</h4>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                       {afternoonSlots.map((slot) => {
                         const isFull = slot.status === 'full';
                         const isSelected = selectedSlot?.id === slot.id;
@@ -348,7 +348,7 @@ export default function CenterDetailPage({ params }: Props) {
                             key={slot.id}
                             disabled={isFull}
                             onClick={() => setSelectedSlot(slot)}
-                            className={`p-2 border rounded-sm text-sm font-bold text-center transition-colors ${
+                            className={`touch-target p-2 border rounded-sm text-xs sm:text-sm font-bold text-center transition-colors ${
                               isFull ? 'bg-gray-200 border-gray-300 text-gray-500 cursor-not-allowed' :
                               isSelected ? 'border-[#ea580c] bg-[#ea580c] text-white' :
                               'border-gray-400 bg-white text-gray-900 hover:bg-gray-50'
@@ -369,7 +369,7 @@ export default function CenterDetailPage({ params }: Props) {
 
             {/* Right Summary Sidebar */}
             <div className="lg:col-span-1">
-              <div className="bg-white border-t-4 border-[#ea580c] border-x border-b border-gray-300 rounded-sm shadow-sm sticky top-6">
+              <div className="bg-white border-t-4 border-[#ea580c] border-x border-b border-gray-300 rounded-sm shadow-sm sm:sticky sm:top-6">
                 <div className="bg-[#f8f9fa] border-b border-gray-300 px-4 py-3 font-bold text-gray-900 uppercase">
                   {language === 'hi' ? 'बुकिंग सारांश' : 'Summary'}
                 </div>
@@ -405,7 +405,7 @@ export default function CenterDetailPage({ params }: Props) {
                   <button
                     type="submit"
                     disabled={!selectedSlot || loading}
-                    className={`w-full mt-4 py-3 rounded-sm font-bold uppercase text-sm border transition-colors ${
+                    className={`touch-target w-full mt-4 py-3.5 rounded-sm font-bold uppercase text-sm border transition-colors ${
                       selectedSlot && !loading
                         ? 'bg-[#ea580c] text-white border-[#c2410c] hover:bg-[#c2410c]'
                         : 'bg-gray-200 text-gray-500 border-gray-300 cursor-not-allowed'
